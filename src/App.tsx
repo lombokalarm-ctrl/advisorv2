@@ -15,11 +15,13 @@ import { TourPackagesScreen } from './components/TourPackagesScreen';
 import { TourDetailModal } from './components/TourDetailModal';
 import { CustomItineraryModal } from './components/CustomItineraryModal';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { LocalSeoModal } from './components/LocalSeoModal';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<PageTab>('home');
   const [selectedTourForDetail, setSelectedTourForDetail] = useState<TourPackage | HoneymoonPackage | null>(null);
   const [customBuilderOpen, setCustomBuilderOpen] = useState(false);
+  const [seoModalOpen, setSeoModalOpen] = useState(false);
 
   const handleSelectTab = (tab: PageTab) => {
     setActiveTab(tab);
@@ -42,6 +44,7 @@ export default function App() {
             onSelectTab={handleSelectTab}
             onOpenCustomBuilder={() => setCustomBuilderOpen(true)}
             onOpenTourDetail={(tour) => setSelectedTourForDetail(tour)}
+            onOpenLocalSeoGuide={() => setSeoModalOpen(true)}
           />
         )}
 
@@ -93,6 +96,13 @@ export default function App() {
         isOpen={customBuilderOpen}
         onClose={() => setCustomBuilderOpen(false)}
       />
+
+      {/* Interactive Local SEO Checklist & Ranking Strategy Modal */}
+      <LocalSeoModal
+        isOpen={seoModalOpen}
+        onClose={() => setSeoModalOpen(false)}
+      />
     </div>
   );
 }
+

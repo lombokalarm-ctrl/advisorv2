@@ -14,19 +14,23 @@ import {
   ChevronUp, 
   MessageSquare,
   Compass,
-  CheckCircle2
+  CheckCircle2,
+  TrendingUp
 } from 'lucide-react';
 import { WHATSAPP_DEFAULT_URL, TESTIMONIALS, FAQS } from '../data/mockData';
+import { LocalAreaCoverage } from './LocalAreaCoverage';
 
 interface HomeScreenProps {
   onSelectTab: (tab: PageTab) => void;
   onOpenCustomBuilder: () => void;
   onOpenTourDetail: (tour: TourPackage | HoneymoonPackage) => void;
+  onOpenLocalSeoGuide?: () => void;
 }
 
 export const HomeScreen: React.FC<HomeScreenProps> = ({
   onSelectTab,
   onOpenCustomBuilder,
+  onOpenLocalSeoGuide
 }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -427,7 +431,37 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         </div>
       </section>
 
-      {/* 6. FAQ SECTION */}
+      {/* 6. WILAYAH LAYANAN LOKAL (LOCAL SEO COVERAGE & GOOGLE MAPS) */}
+      <LocalAreaCoverage />
+
+      {/* 7. LOCAL SEO AUDIT & RANKING BANNER */}
+      {onOpenLocalSeoGuide && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#e6f4f3] p-5 sm:p-6 rounded-3xl border border-[#b2dfdb] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-[#006765] text-white flex items-center justify-center shrink-0">
+                <TrendingUp className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="font-bold text-base text-[#071523]">
+                  Optimasi SEO Lokal & Google Maps Aktif
+                </h4>
+                <p className="text-xs text-[#0a4846]">
+                  Struktur Schema JSON-LD, Geo Meta Tags, dan Kata Kunci Lokal telah dikonfigurasi untuk pencarian Google Page 1.
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={onOpenLocalSeoGuide}
+              className="px-4 py-2 rounded-xl text-xs font-bold bg-[#006765] text-white hover:bg-[#085553] transition-colors shrink-0 shadow-sm"
+            >
+              Lihat Checklist SEO Lokal
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* 8. FAQ SECTION */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-2">
           <span className="text-xs font-bold text-[#006765] uppercase tracking-wider">
